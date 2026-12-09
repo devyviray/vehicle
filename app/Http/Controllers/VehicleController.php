@@ -331,7 +331,7 @@ class VehicleController extends Controller
 
         try {
 
-            $response = $client->get('https://gpstracker.lafilgroup.com/api/get_devices?user_api_hash='.$user_api_hash); 
+            $response = $client->get(env('GPS_TRACKER').'/api/get_devices?user_api_hash='.$user_api_hash); 
 
             $device_data = $response->getBody();
             $device_data = json_decode($device_data, true);
