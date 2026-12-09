@@ -183,7 +183,7 @@ class GpsDevicesController extends Controller
 
         try {
 
-            $response = $client->post('http://gpstracker.lafilgroup.com/api/'.$data['method'].'_device?user_api_hash='.$user_api_hash, [
+            $response = $client->post(env('GPS_TRACKER'). '/api/'.$data['method'].'_device?user_api_hash='.$user_api_hash, [
                 'headers' => $default_headers,
                 'form_params'=>  $default_params    
             ]); 
